@@ -43,17 +43,16 @@ def draw_c(fig, ss):
     ax.plot([-1, 1], [-1, 1], color=INK, lw=1.1, ls="--", zorder=1); ax.axhline(0, color=RULE, lw=1, zorder=0); ax.axvline(0, color=RULE, lw=1, zorder=0)
     for _, e in E.iterrows():
         ax.plot([e.within_lo, e.within_hi], [e["between"]] * 2, color=COAST, lw=1.1, zorder=2); ax.plot([e.within] * 2, [e.between_lo, e.between_hi], color=COAST, lw=1.1, zorder=2)
-    for m, s, c, l in ((~sig & E.same_label.values, 70, PAL[3], "Same label"), (~sig & ~E.same_label.values, 70, "white", "Other label")):
-        ax.scatter(E.within[m], E.between[m], s=s, color=c, edgecolors=INK, linewidths=1, zorder=3, label=l)
-    for m, c in ((sig & E.same_label.values, PAL[3]), (sig & ~E.same_label.values, "white")):
-        ax.scatter(E.within[m], E.between[m], s=70, color=c, edgecolors=INK, linewidths=1, zorder=4)
+    for k, c, l in (("same", PAL[3], "Same label"), ("different", "white", "Different labels"), ("both", PAL[6], "GNR$_a$ or GNR$_h$")):
+        m = E.label.values == k; ax.scatter(E.within[m], E.between[m], s=70, color=c, edgecolors=INK, linewidths=1, zorder=4, label=l)
+    for m in (sig,):
         ax.scatter(E.within[m], E.between[m], s=230, facecolors="none", edgecolors=PAL[0], linewidths=2.0, zorder=4)
     LAB = {("GNM", "INH4"): (.42, .97), ("GNM", "GNR"): (-.40, .90), ("INH4", "INO3"): (-.47, .66), ("GNRa", "DNRA"): (.42, -.40), ("GNR", "INH4"): (-.47, .05), ("GNM", "INO3"): (-.47, .22)}
     for _, e in E[sig | [(a, b) == ("GNM", "INH4") for a, b in zip(E.a, E.b)]].iterrows():
         p = LAB.get((e.a, e.b), (e.within + .06, e["between"] - .12))
         ax.annotate(f"{FLUX_TEX[e.a]}–{FLUX_TEX[e.b]}", xy=(e.within, e["between"]), xytext=p, ha="left", va="center", fontsize=FS, color=INK, zorder=5,
                     arrowprops=dict(arrowstyle="-", color=INK, lw=.8, shrinkA=1, shrinkB=7))
-    ax.set_xlim(-.5, 1); ax.set_ylim(-.7, 1.05); ax_style(ax, "Correlation within studies", "Correlation between studies", n=0); ax.set_xticks([-.5, 0, .5, 1]); ax.set_yticks([-.5, 0, .5, 1])
+    ax.set_xlim(-.5, 1); ax.set_ylim(-1.0, 1.05); ax_style(ax, "Correlation within studies", "Correlation between studies", n=0); ax.set_xticks([-.5, 0, .5, 1]); ax.set_yticks([-.5, 0, .5, 1])
     h, l = ax.get_legend_handles_labels(); h.append(Line2D([], [], ls="none", marker="o", ms=14, mfc="none", mec=PAL[0], mew=2)); l.append("Levels differ")
     ax.legend(handles=h, labels=l, loc="lower left", bbox_to_anchor=(-.03, .015), fontsize=FS, handletextpad=.1, labelspacing=.25, borderaxespad=0, frameon=False)
 

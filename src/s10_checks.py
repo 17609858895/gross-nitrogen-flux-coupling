@@ -133,9 +133,15 @@ for i, a in enumerate(FLUXES):
         rows.append(dict(a=a, b=b, samples=q["samples"], studies=q["studies"], within=q["r"], within_lo=q["lo"], within_hi=q["hi"], within_model=c("within"), between_model=c("between")))
 P = pd.DataFrame(rows); P.to_csv(RESULTS / "measured_pairs.csv", index=False); print(P.round(2).to_string())
 
-o = pd.read_parquet(RESULTS / "oof_main.parquet", filters=[("mean", "==", "cov")], columns=["info", "m", "rep", "flux", "study", "y", "pred"]); rows = []
-for nm, i, m in (("covariates", "none", 0), ("+ other fluxes", "all", 0), ("+ other fluxes, 2 calibration samples", "all", 2), ("+ GNM and GNR", "GNM+GNR", 0), ("+ GNM and GNR, 2 calibration samples", "GNM+GNR", 2)):
-    d = o[(o["info"] == i) & (o.m == m)]; s = (d.y - d.pred).groupby([d.rep, d.flux, d.study], observed=True).mean()
-    for f, v in s.groupby(level=1, observed=True):
-        k = f if isinstance(f, str) else FLUXES[int(f)]; rows.append(dict(information=nm, flux=k, studies=v.index.get_level_values(2).nunique(), factor=10 ** np.sqrt((v ** 2).mean())))
-SM = pd.DataFrame(rows); SM.to_csv(RESULTS / "study_mean_error.csv", index=False); print(SM.pivot(index="information", columns="flux", values="factor")[FLUXES].round(2).to_string())
+# error of the predicted mean of a study: samples not used for calibration, same samples and draws for every set of information
+o = pd.read_parquet(RESULTS / "oof_main.parquet", filters=[("mean", "==", "cov")], columns=["info", "m", "rep", "draw", "flux", "study", "row", "y", "pred"])
+o = o[(o.m.isin([0, 2])) & o["info"].isin(["none", "GNM+GNR", "all"])].astype({"info": str}); key = ["rep", "flux", "row"]
+ref = o[(o.m == 2) & (o["info"] == "all")][["rep", "draw", "flux", "study", "row", "y"]]; rows = []
+for i, nm in (("none", "covariates"), ("GNM+GNR", "covariates + GNM and GNR"), ("all", "covariates + other fluxes")):
+    for m in (0, 2):
+        d = o[(o["info"] == i) & (o.m == m)]
+        q = ref.merge(d[key + ["pred"]], on=key) if m == 0 else ref.merge(d[key + ["draw", "pred"]], on=key + ["draw"]); assert len(q) == len(ref)
+        e = (q.y - q.pred).groupby([q.rep, q.draw, q.flux, q.study], observed=True).mean()
+        for f, v in e.groupby(level=2, observed=True):
+            k = f if isinstance(f, str) else FLUXES[int(f)]; rows.append(dict(information=nm + (", 2 calibration samples" if m else ""), flux=k, studies=v.index.get_level_values(3).nunique(), factor=10 ** np.sqrt((v ** 2).mean())))
+SM = pd.DataFrame(rows); SM.to_csv(RESULTS / "study_mean_error.csv", index=False); print(SM.pivot(index="information", columns="flux", values="factor")[FLUXES].round(2).to_string()); print(SM.groupby("flux").studies.first().to_dict())

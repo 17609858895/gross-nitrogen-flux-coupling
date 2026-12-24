@@ -37,7 +37,7 @@ def draw_b(fig, ss):
     I.ncycle(ax, c[1], cy, 1.35, measured=["GNM"], gnr_total=True)
     I.ncycle(ax, c[2], cy, 1.35, measured=FLUXES)
     I.vial_rack(ax, c[3], cy - 0.05, 1.55, n=5, filled=(1, 3))
-    lab = ["Covariates only\nclimate, soil, site", "+ selected fluxes\ne.g. GNM and GNR", "+ all other fluxes\nfull $^{15}$N tracing", "+ calibration samples\ntarget flux in 1–5 samples"]
+    lab = ["Covariates only\nclimate, soil, site", "+ selected fluxes\ne.g. GNM and GNR", "+ all other fluxes\nthat were measured", "+ calibration samples\ntarget flux in 1–5 samples"]
     for x, l in zip(c, lab):
         for j, t in enumerate(l.split("\n")):
             txt(ax, x, 0.62 - 0.33 * j, t, ha="center", va="baseline")

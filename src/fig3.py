@@ -13,18 +13,19 @@ def get(design, info, m, mean="cov", flux="mean7", block="all"):
 
 
 def draw_a(fig, ss):
-    ax = fig.add_subplot(ss); fl = FLUXES[::-1]; y = np.arange(K)
-    P = B.pivot_table(index=["scheme", "model"], columns="flux", values="R2")
+    ax = fig.add_subplot(ss); fl = ["mean7"] + FLUXES[::-1]; y = np.r_[-.25, np.arange(1, K + 1)]
+    P = B.pivot_table(index=["scheme", "model"], columns="flux", values="R2"); P["mean7"] = P[FLUXES].mean(axis=1)
     for sc, c, dy, mk in (("new study", ROLE["new"], -0.17, "o"), ("random rows", ROLE["random"], 0.17, "D")):
         q = P.loc[sc].clip(lower=-0.2)
         ax.hlines(y + dy, q[fl].quantile(.25), q[fl].max(), color=c, lw=7, zorder=1)
         ax.scatter(q[fl].median(), y + dy, s=85, marker=mk, color=c, edgecolors=INK, linewidths=0.9, zorder=3, label="New studies" if sc[0] == "n" else "Random samples")
-    ax.set_yticks(y); ax.set_yticklabels([FLUX_TEX[f] for f in fl]); ax.set_xlim(-0.1, 0.75); ax.set_ylim(-0.6, K - 0.4); ax.axvline(0, color=MUTED, lw=1, ls="--", zorder=0)
+    ax.axhline(.38, color=RULE, lw=1, zorder=0)
+    ax.set_yticks(y); ax.set_yticklabels([FLUX_TEX.get(f, "Mean") for f in fl]); ax.set_xlim(-0.1, 0.75); ax.set_ylim(-0.85, K + 0.6); ax.axvline(0, color=MUTED, lw=1, ls="--", zorder=0)
     ax_style(ax, "R² of 21 algorithms, covariates", None, n=0); ax.set_xticks([0, .2, .4, .6])
     outside_legend(ax, above=True, pad_pt=6, ncol=1, handletextpad=0.2, labelspacing=0.25)
 
 
-BLOCKS = [("Random samples", "random", "all"), ("New studies", "main", "all"), ("New regions", "region", "pooled"), ("New ecosystems", "ecosystem", "pooled"),
+BLOCKS = [("Random samples", "random", "all"), ("New studies", "main", "all"), ("Withheld regions", "region", "pooled"), ("Withheld ecosystems", "ecosystem", "pooled"),
           ("After 2015", "time", "2015"), ("After 2018", "time", "2018")]
 
 

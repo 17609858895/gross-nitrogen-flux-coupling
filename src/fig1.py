@@ -48,7 +48,7 @@ def draw_b(fig, ss):
         if e0:
             ax.axvline(e0 - .5, color=INK, lw=1.2)
         txt(ax, (e0 + e1) / 2 - .5, -0.72, a[e0], ha="center", va="bottom")
-    ax.set_xticks([0, 100, 200, 300]); ax.set_xlabel("Studies, by tracing approach", fontsize=FS)
+    ax.set_xticks([0, 100, 200, 300]); ax.set_xlabel("Studies, by calculation approach", fontsize=FS)
     ax.tick_params(length=4, width=1.0, labelsize=FS)
     for s in ax.spines.values():
         s.set_linewidth(1.0); s.set_color(INK)
@@ -83,7 +83,7 @@ def draw_c(fig, ss):
         txt(ax, 0, s * (r + 0.75 * h + 0.09), FLUX_TEX[f], ha="center", va="bottom" if s > 0 else "top")
     for k, lab, col in (("ON", "Org N", "white"), ("NH4", "NH$_4^+$", PAL[6]), ("NO3", "NO$_3^-$", PAL[1])):
         ax.add_patch(Circle(P[k], r, facecolor=col, edgecolor=INK, linewidth=1.4, zorder=5)); txt(ax, *P[k], lab, ha="center", va="center", zorder=6, linespacing=0.95)
-    txt(ax, 0, -2.28, "$^{15}$NH$_4^+$ label: GNM, I$_{NH4}$\n$^{15}$NO$_3^-$ label: GNR = GNR$_a$ + GNR$_h$, I$_{NO3}$, DNRA", ha="center", va="top", linespacing=1.35)
+    txt(ax, 0, -2.28, "$^{15}$NH$_4^+$ label: GNM, I$_{NH4}$\n$^{15}$NO$_3^-$ label: GNR, I$_{NO3}$, DNRA\nBoth labels: GNR$_a$, GNR$_h$ (sum: GNR)", ha="center", va="top", linespacing=1.35)
 
 
 if __name__ == "__main__":

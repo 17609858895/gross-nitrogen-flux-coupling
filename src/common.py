@@ -23,7 +23,13 @@ K = len(FLUXES)
 IDX = {f: i for i, f in enumerate(FLUXES)}
 # fluxes that would turn the target into an arithmetic identity are hidden
 HIDE = {"GNR": ["GNRa", "GNRh"], "GNRa": ["GNRh"], "GNRh": ["GNRa"]}
-LABEL = {"GNM": 1, "INH4": 1, "GNR": 2, "GNRa": 2, "GNRh": 2, "INO3": 2, "DNRA": 2}   # 1 = 15NH4, 2 = 15NO3
+LABEL = {"GNM": 1, "INH4": 1, "GNR": 2, "GNRa": 2, "GNRh": 2, "INO3": 2, "DNRA": 2}   # 1 = 15NH4, 2 = 15NO3; the split of GNR into GNRa and GNRh needs both
+
+
+def label_pair(a, b):
+    """15N label from which two fluxes are derived."""
+    return "both" if {a, b} & {"GNRa", "GNRh"} else "same" if LABEL[a] == LABEL[b] else "different"
+
 
 NUM_RAW = ["KC18_MAT", "KC18_MAP", "Elevation", "Top_cm", "Bottom_cm", "Clay_perc", "Silt_perc", "Sand_perc", "WHC", "WFPS",
            "Soil_pH", "TOC", "TN", "C_N", "Ammonium", "Nitrate", "MBC", "MBN"]

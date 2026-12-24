@@ -53,8 +53,8 @@ def draw_b(fig, ss):
     outside_legend(ax, above=True, pad_pt=6, ncol=1, handles=h, handletextpad=0.1, labelspacing=.35)
 
 
-STATES = [("Covariates", "cov", "none", 0, ROLE["cov"], "o"), ("+ other fluxes", "cov", "all", 0, ROLE["both"], "D"),
-          ("+ 2 calibration samples", "cov", "all", 2, ROLE["cal"], "s")]
+STATES = [("Covariates", "cov", "none", 0, ROLE["cov"], "o"), ("+ other fluxes", "cov", "all", 0, ROLE["flux"], "s"),
+          ("+ 2 calibration samples", "cov", "all", 2, ROLE["both"], "D")]
 
 
 def state(st):

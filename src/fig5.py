@@ -4,8 +4,8 @@ from figkit import *
 
 setup()
 S = pd.read_csv(res("scores.csv")); S = S[(S.design == "main") & (S["mean"] == "cov")]
-F = pd.read_csv(res("scores_fixed_studies.csv")); INF = pd.read_csv(res("information.csv"))
-CAMP = [("none", "Covariates only"), ("GNM", "GNM"), ("GNM+GNR", "GNM + GNR"), ("pool dilution", "Pool dilution\n(4 fluxes)"), ("all", "All other fluxes")]
+INF = pd.read_csv(res("information.csv"))
+CAMP = [("none", "Covariates only"), ("GNM", "GNM"), ("GNM+GNR", "GNM + GNR"), ("pool dilution", "Pool dilution\n(4 fluxes)"), ("all", "All others\nmeasured")]
 COLS = FLUXES + ["mean7"]
 
 
@@ -30,16 +30,21 @@ def draw_b(fig, ss):
     hcolorbar(fig, fig.add_subplot(g[1]), im, "Residual variance removed (%)", [0, 20, 40, 60, 80])
 
 
+PAIRS = [("INH4", "GNM"), ("GNRa", "GNR"), ("GNM", "INH4"), ("GNR", "GNM"), ("INO3", "GNR"), ("DNRA", "INO3")]
+RULES = [("covariates", "Covariates", ROLE["cov"], "o"), ("ratio", "Constant ratio", ROLE["cal"], "^"), ("regression", "Regression", PAL[4], "v"), ("model_all_fluxes", "Coupling model, all other fluxes", ROLE["flux"], "s")]
+
+
 def draw_c(fig, ss):
-    ax = fig.add_subplot(ss)
-    for mean, info, c, lab, mk in (("cov", "all", ROLE["both"], "Model, with other fluxes", "D"), ("cov", "none", ROLE["cal"], "Model, no other flux", "s"),
-                                   ("simple", "unshrunk offset", PAL[4], "Mean offset of the calibration samples", "^"), ("simple", "reference mean", PAL[0], "Mean rate of the calibration samples", "v")):
-        q = F[(F["mean"] == mean) & (F["info"] == info) & (F.flux == "mean7")].sort_values("m")
-        x = q.m + dict(D=-.12, s=-.04, v=.12).get(mk, .04)
-        ax.vlines(x, q.lo, q.hi, color=c, lw=2.2, zorder=1); ax.plot(x, q.R2, color=c, lw=2.6, marker=mk, ms=8.5, mec=INK, mew=.9, label=lab, zorder=3)
-    ax.axhline(0, color=MUTED, lw=1, ls="--", zorder=0); ax.set_ylim(-.62, .8); ax.set_xticks([0, 1, 2, 3, 5])
-    ax_style(ax, "Calibration samples of the target flux", "Mean R² over the seven fluxes", n=0); ax.set_yticks([-.2, 0, .2, .4, .6, .8]); ax.set_xlim(-.3, 5.3)
-    ax.legend(loc="lower right", fontsize=FS, handlelength=1.7, labelspacing=.3, borderaxespad=.1)
+    """One measured flux used through a constant ratio or a regression, against the coupling model."""
+    ax = fig.add_subplot(ss); Q = pd.read_csv(res("simple_rules.csv")).set_index(["target", "measured", "estimate"]); n = len(PAIRS)
+    for i, (t, m) in enumerate(PAIRS):
+        for k, (e, lab, c, mk) in enumerate(RULES):
+            q = Q.loc[(t, m, e)]; y = n - 1 - i + (1.5 - k) * .19
+            ax.hlines(y, max(q.lo, -.4), min(q.hi, .95), color=c, lw=2.6, zorder=1); ax.scatter(q.R2, y, s=75, marker=mk, color=c, edgecolors=INK, linewidths=.9, zorder=3, label=lab if i == 0 else None)
+        if i:
+            ax.axhline(n - i - .5, color=RULE, lw=1, zorder=0)
+    ax.axvline(0, color=MUTED, lw=1, ls="--", zorder=0); ax.set_yticks(range(n)[::-1]); ax.set_yticklabels([f"{FLUX_TEX[t]} from {FLUX_TEX[m]}" for t, m in PAIRS]); ax.set_ylim(-.55, n - .45); ax.set_xlim(-.4, .95)
+    ax_style(ax, "R² in new studies", None, n=0); ax.set_xticks([-.4, -.2, 0, .2, .4, .6, .8]); outside_legend(ax, above=True, pad_pt=6, ncol=2, handletextpad=.1, columnspacing=1.0, labelspacing=.3)
 
 
 if __name__ == "__main__":

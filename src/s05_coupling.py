@@ -19,7 +19,7 @@ import numpy as np
 import pandas as pd
 from joblib import Parallel, delayed
 
-from common import FLUXES, IDX, K, LABEL, RESULTS, build
+from common import FLUXES, IDX, K, RESULTS, build, label_pair
 
 JOBS = int(os.environ.get("GROSSN_JOBS", "4"))
 
@@ -75,7 +75,7 @@ def main():
     rows = []
     for a in range(K):
         for c in range(a + 1, K):
-            r = dict(a=FLUXES[a], b=FLUXES[c], n=n[a, c], same_label=LABEL[FLUXES[a]] == LABEL[FLUXES[c]])
+            r = dict(a=FLUXES[a], b=FLUXES[c], n=n[a, c], label=label_pair(FLUXES[a], FLUXES[c]))
             for nm, S, bo in (("between", M.corr(Sb), Cb), ("within", M.corr(Se), Ce), ("partial_between", pcorr(Sb), Pb), ("partial_within", pcorr(Se), Pe)):
                 lo, hi = q(bo[:, a, c]); r.update({nm: S[a, c], nm + "_lo": lo, nm + "_hi": hi})
             lo, hi = q(Cb[:, a, c] - Ce[:, a, c]); r.update(diff=r["between"] - r["within"], diff_lo=lo, diff_hi=hi)

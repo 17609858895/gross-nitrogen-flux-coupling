@@ -1,36 +1,43 @@
 information,flux,studies,factor
-covariates,GNM,309,2.6317635602250613
-covariates,GNR,260,2.871385069428719
-covariates,GNRa,86,3.7656390156880795
-covariates,GNRh,72,4.148990614742092
-covariates,INH4,187,3.272448264865728
-covariates,INO3,176,3.746529878680189
-covariates,DNRA,77,4.4185753815839215
-+ other fluxes,GNM,309,2.2110833692822873
-+ other fluxes,GNR,260,2.5444526808126775
-+ other fluxes,GNRa,86,2.6930906525291936
-+ other fluxes,GNRh,72,4.301029875417454
-+ other fluxes,INH4,187,2.5750071132621684
-+ other fluxes,INO3,176,3.258482026722863
-+ other fluxes,DNRA,77,3.8492792776964535
-"+ other fluxes, 2 calibration samples",GNM,171,1.3882897591679224
-"+ other fluxes, 2 calibration samples",GNR,142,1.5719791855792922
-"+ other fluxes, 2 calibration samples",GNRa,39,1.3025404808990582
-"+ other fluxes, 2 calibration samples",GNRh,26,1.872445692420028
-"+ other fluxes, 2 calibration samples",INH4,97,1.4724023668773711
-"+ other fluxes, 2 calibration samples",INO3,89,1.6398139481335285
-"+ other fluxes, 2 calibration samples",DNRA,35,1.6587057254253565
-+ GNM and GNR,GNM,309,2.4353075991980107
-+ GNM and GNR,GNR,260,2.598483176726133
-+ GNM and GNR,GNRa,86,2.685928599656225
-+ GNM and GNR,GNRh,72,4.143555578062459
-+ GNM and GNR,INH4,187,2.589838832422265
-+ GNM and GNR,INO3,176,3.347603094370047
-+ GNM and GNR,DNRA,77,4.239343945947503
-"+ GNM and GNR, 2 calibration samples",GNM,171,1.424863016311677
-"+ GNM and GNR, 2 calibration samples",GNR,142,1.5757018054782328
-"+ GNM and GNR, 2 calibration samples",GNRa,39,1.2477987167101745
-"+ GNM and GNR, 2 calibration samples",GNRh,26,1.7589441822117817
-"+ GNM and GNR, 2 calibration samples",INH4,97,1.433679104104442
-"+ GNM and GNR, 2 calibration samples",INO3,89,1.5878341113077032
-"+ GNM and GNR, 2 calibration samples",DNRA,35,1.6030169469096693
+covariates,GNM,171,2.5935448298764725
+covariates,GNR,142,3.0660917051628975
+covariates,GNRa,39,3.7557539863682083
+covariates,GNRh,26,4.109689298693449
+covariates,INH4,97,3.151903524047669
+covariates,INO3,89,3.724369742413022
+covariates,DNRA,35,3.7779857493344493
+"covariates, 2 calibration samples",GNM,171,1.8946863053629057
+"covariates, 2 calibration samples",GNR,142,2.350839787616149
+"covariates, 2 calibration samples",GNRa,39,2.469137034201408
+"covariates, 2 calibration samples",GNRh,26,2.6905040528809927
+"covariates, 2 calibration samples",INH4,97,2.3082066796767697
+"covariates, 2 calibration samples",INO3,89,2.501624311272494
+"covariates, 2 calibration samples",DNRA,35,2.5210957135824033
+covariates + GNM and GNR,GNM,171,2.355965995277925
+covariates + GNM and GNR,GNR,142,2.7313668157662234
+covariates + GNM and GNR,GNRa,39,1.9555908863253955
+covariates + GNM and GNR,GNRh,26,3.7560467776852176
+covariates + GNM and GNR,INH4,97,2.2950150820602766
+covariates + GNM and GNR,INO3,89,3.5852782952552413
+covariates + GNM and GNR,DNRA,35,3.9467820383864716
+"covariates + GNM and GNR, 2 calibration samples",GNM,171,1.8257559341994787
+"covariates + GNM and GNR, 2 calibration samples",GNR,142,2.224610019095819
+"covariates + GNM and GNR, 2 calibration samples",GNRa,39,1.7123555890921096
+"covariates + GNM and GNR, 2 calibration samples",GNRh,26,2.436034497803139
+"covariates + GNM and GNR, 2 calibration samples",INH4,97,1.92904675060483
+"covariates + GNM and GNR, 2 calibration samples",INO3,89,2.362227450779922
+"covariates + GNM and GNR, 2 calibration samples",DNRA,35,2.4678819866310575
+covariates + other fluxes,GNM,171,2.1252508145249434
+covariates + other fluxes,GNR,142,2.7222441682017053
+covariates + other fluxes,GNRa,39,2.038497848573237
+covariates + other fluxes,GNRh,26,4.081393718181357
+covariates + other fluxes,INH4,97,2.329653340470467
+covariates + other fluxes,INO3,89,3.5410285349303727
+covariates + other fluxes,DNRA,35,3.7332031659572023
+"covariates + other fluxes, 2 calibration samples",GNM,171,1.7144202956076064
+"covariates + other fluxes, 2 calibration samples",GNR,142,2.180149392536333
+"covariates + other fluxes, 2 calibration samples",GNRa,39,1.730427399712921
+"covariates + other fluxes, 2 calibration samples",GNRh,26,2.536339809160162
+"covariates + other fluxes, 2 calibration samples",INH4,97,1.9279451692152716
+"covariates + other fluxes, 2 calibration samples",INO3,89,2.3859724807248495
+"covariates + other fluxes, 2 calibration samples",DNRA,35,2.4107580756744675

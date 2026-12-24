@@ -269,6 +269,30 @@ def s13():
     shared_legend(fig, fig.axes[0], ncol=3, handletextpad=.3, handlelength=1.4, columnspacing=1.2); save(fig, "Fig_S13")
 
 
+def s14():
+    F = pd.read_csv(res("scores_fixed_studies.csv")); A = pd.read_csv(res("study_mean_error.csv")).set_index(["information", "flux"]).factor; B = pd.read_csv(res("study_mean_simple.csv")).set_index("flux").two_samples
+    fig, G = fig_grid((15.2, 6.0), 1, 2, wspace=.16, width_ratios=[1, 1])
+
+    def a(fig, ss):
+        ax = fig.add_subplot(ss)
+        for mean, info, c, lab, mk in (("cov", "all", ROLE["both"], "Model, with other fluxes", "D"), ("cov", "none", ROLE["cov"], "Model, no other flux", "o"),
+                                       ("simple", "unshrunk offset", ROLE["cal"], "Mean residual of the calibration samples", "^"), ("simple", "reference mean", PAL[0], "Mean rate of the calibration samples", "v")):
+            q = F[(F["mean"] == mean) & (F["info"] == info) & (F.flux == "mean7")].sort_values("m"); x = q.m + dict(D=-.12, o=-.04, v=.12).get(mk, .04)
+            ax.vlines(x, q.lo, q.hi, color=c, lw=2.2, zorder=1); ax.plot(x, q.R2, color=c, lw=2.4, marker=mk, ms=8, mec=INK, mew=.9, label=lab, zorder=3)
+        ax.axhline(0, color=MUTED, lw=1, ls="--", zorder=0); ax.set_ylim(-.35, .75); ax.set_xticks([0, 1, 2, 3, 5]); ax_style(ax, "Calibration samples of the target flux", "Mean R² over the seven fluxes", n=0); ax.set_yticks([-.2, 0, .2, .4, .6]); ax.set_xlim(-.3, 5.3)
+        outside_legend(ax, above=True, pad_pt=6, ncol=1, handlelength=1.6, labelspacing=.25)
+
+    def b(fig, ss):
+        ax = fig.add_subplot(ss); y = np.arange(len(FLUXES))[::-1]
+        V = [("Model, no calibration samples", [A["covariates + other fluxes", f] for f in FLUXES], ROLE["flux"], "s"), ("Mean rate of 2 calibration samples", B.loc[FLUXES].values, PAL[0], "v"), ("Model, 2 calibration samples", [A["covariates + other fluxes, 2 calibration samples", f] for f in FLUXES], ROLE["both"], "D")]
+        ax.hlines(y, np.min([v[1] for v in V], 0), np.max([v[1] for v in V], 0), color=COAST, lw=2, zorder=1)
+        for lab, v, c, mk in V:
+            ax.scatter(v, y, s=90, marker=mk, color=c, edgecolors=INK, linewidths=.9, zorder=3, label=lab)
+        ax.set_yticks(y); ax.set_yticklabels([FLUX_TEX[f] for f in FLUXES]); ax.set_xlim(1, 4.5); ax_style(ax, "Typical error of the study mean (factor)", None, n=0); ax.set_xticks([1, 2, 3, 4])
+        outside_legend(ax, above=True, pad_pt=6, ncol=1, handletextpad=.1, labelspacing=.25)
+    draw_panel(fig, G[0], "a", a); draw_panel(fig, G[1], "b", b); save(fig, "Fig_S14")
+
+
 if __name__ == "__main__":
-    for n in sys.argv[1:] or map(str, range(1, 14)):
+    for n in sys.argv[1:] or map(str, range(1, 15)):
         globals()["s" + n](); print("S" + n, flush=True)

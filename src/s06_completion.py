@@ -108,7 +108,7 @@ def main(B=500):
         for j, f in enumerate(FLUXES):
             i = np.where((eco == e))[0]
             med.append(dict(ecosystem=e, flux=f, samples=len(i), measured=int(have[i, j].sum()), zeros=int(zero[i, j].sum()), median_measured=10 ** np.nanmedian(Y[i, j]),
-                            median_completed=10 ** np.median(np.median(draws[:, i, j], 1))))
+                            median_completed=10 ** np.median(np.where(zero[i, j], ZERO, comp[i, j]))))
     med = pd.DataFrame(med); med.to_csv(RESULTS / "flux_medians.csv", index=False)
     print(med.pivot(index="ecosystem", columns="flux", values="median_completed")[FLUXES].round(2).to_string())
     o = pd.read_parquet(RESULTS / "oof_main.parquet", filters=[("m", "==", 0), ("mean", "==", "cov")])

@@ -30,6 +30,7 @@ The flux table is not included here. Download it from Figshare (Byun et al. 2024
 | `src/s08_corrections.py` | list of corrections |
 | `src/s09_export.py` | coupling model with one mean per flux, for use without covariates |
 | `src/s10_checks.py` | information provided by each flux, error by calculation approach, ratios without the mean held-out error, correlations of the measured rates and with mineral N, error of predicted study means |
+| `src/s11_simple_rules.py` | estimates from one measured flux by a constant ratio or a regression, study means from calibration samples alone, gain by 15N label, covariate predictions with and without microbial biomass, effect of zeros on the completed ratios, turnover time of the ammonium pool |
 | `src/fig1.py` ... `src/fig7.py`, `src/figS.py` | figures |
 
 Install the packages in `requirements.txt` and run the scripts in this order from `src/`. `s03_benchmark.py` takes the argument `algorithms`, `imputers` or `imputers random`. `s05_coupling.py` runs the main estimation, and with the argument `subsets`, `sites` or `cross` the separate estimations. `GROSSN_JOBS` sets the number of processes and `GROSSN_THREADS` the threads per process. The complete run takes a few hours on a desktop computer.
