@@ -1,0 +1,29 @@
+method,flux,R2
+"Chained random forest, log scale",DNRA,0.24311959297592767
+"Chained random forest, log scale",GNM,0.4905603626846409
+"Chained random forest, log scale",GNR,0.29909566463676845
+"Chained random forest, log scale",GNRa,0.6880419315864289
+"Chained random forest, log scale",GNRh,0.13561690164797516
+"Chained random forest, log scale",INH4,0.480299909080862
+"Chained random forest, log scale",INO3,0.34569414155334627
+"Chained random forest, raw scale",DNRA,-0.005555936984745287
+"Chained random forest, raw scale",GNM,0.35351470817648006
+"Chained random forest, raw scale",GNR,0.2763528211341316
+"Chained random forest, raw scale",GNRa,0.4304640045771217
+"Chained random forest, raw scale",GNRh,-0.006979076985454191
+"Chained random forest, raw scale",INH4,0.35431265527357003
+"Chained random forest, raw scale",INO3,0.048346516550054765
+K nearest neighbours,DNRA,0.1719780440024048
+K nearest neighbours,GNM,0.16049405390927338
+K nearest neighbours,GNR,0.12366880657003425
+K nearest neighbours,GNRa,0.6618885744304464
+K nearest neighbours,GNRh,0.10188094340158456
+K nearest neighbours,INH4,0.44863357111168467
+K nearest neighbours,INO3,0.09545009538958123
+Linear chained equations,DNRA,0.036726228727175826
+Linear chained equations,GNM,0.30987906827239003
+Linear chained equations,GNR,0.3141520192353441
+Linear chained equations,GNRa,0.6285697459140546
+Linear chained equations,GNRh,0.08365472093968844
+Linear chained equations,INH4,0.3430789729047838
+Linear chained equations,INO3,0.1363016272063499

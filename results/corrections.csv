@@ -1,0 +1,98 @@
+ID,DOI,entry,released,corrected,reason
+50,10.1016/j.soilbio.2018.02.008,whole record,,removed,6 of 6 rates equal those of record 25 (10.1016/j.soilbio.2016.03.001)
+60,10.1007/s00374-016-1134-4,whole record,,removed,7 of 7 rates equal those of record 58 (10.1016/j.soilbio.2016.06.002)
+93,10.1038/srep02342,whole record,,removed,5 of 7 rates equal those of record 95 (10.1007/s11104-010-0706-6)
+105,10.1038/srep02342,whole record,,removed,5 of 6 rates equal those of record 108 (10.1007/s11104-010-0706-6)
+106,10.1038/srep02342,whole record,,removed,4 of 6 rates equal those of record 101 (10.1007/s00374-011-0567-z)
+107,10.1038/srep02342,whole record,,removed,2 of 5 rates equal those of record 102 (10.1007/s00374-011-0567-z)
+111,10.1016/j.envres.2011.04.005,whole record,,removed,3 of 3 rates equal those of record 101 (10.1007/s00374-011-0567-z)
+112,10.1016/j.envres.2011.04.005,whole record,,removed,2 of 2 rates equal those of record 102 (10.1007/s00374-011-0567-z)
+113,10.1016/j.envres.2011.04.005,whole record,,removed,2 of 2 rates equal those of record 104 (10.1038/srep02342)
+213,10.1038/srep02342,whole record,,removed,4 of 5 rates equal those of record 215 (10.1007/s11104-010-0706-6)
+214,10.1038/srep02342,whole record,,removed,3 of 4 rates equal those of record 216 (10.1007/s11104-010-0706-6)
+217,10.1007/s00374-019-01375-6,whole record,,removed,2 of 4 rates equal those of record 218 (10.1016/j.scitotenv.2019.02.241)
+237,10.1038/srep02342,whole record,,removed,3 of 5 rates equal those of record 238 (10.1007/s11104-010-0706-6)
+244,10.1038/srep02342,whole record,,removed,4 of 4 rates equal those of record 246 (10.1007/s11104-010-0706-6)
+245,10.1038/srep02342,whole record,,removed,5 of 5 rates equal those of record 247 (10.1007/s11104-010-0706-6)
+282,10.1038/srep02342,whole record,,removed,5 of 5 rates equal those of record 284 (10.1007/s11104-010-0706-6)
+283,10.1038/srep02342,whole record,,removed,5 of 5 rates equal those of record 285 (10.1007/s11104-010-0706-6)
+306,10.1038/srep02342,whole record,,removed,5 of 6 rates equal those of record 307 (10.1007/s11104-010-0706-6)
+348,10.1007/s00374-019-01375-6,whole record,,removed,3 of 5 rates equal those of record 349 (10.1016/j.scitotenv.2019.02.241)
+88,10.1016/j.ejsobi.2017.06.002,total N,9.6,3.049,recalculated from organic C and C:N
+226,10.1111/j.1365-2486.2009.02089.x,country,Canada,New Zealand,country of the study site in the original paper
+447,10.1890/1051-0761(2003)013[0154:Egacos]2.0.Co;2,mean annual temperature,0.0,missing,missing value entered as zero
+447,10.1890/1051-0761(2003)013[0154:Egacos]2.0.Co;2,annual precipitation,0.0,missing,missing value entered as zero
+448,10.1890/1051-0761(2003)013[0154:Egacos]2.0.Co;2,mean annual temperature,0.0,missing,missing value entered as zero
+448,10.1890/1051-0761(2003)013[0154:Egacos]2.0.Co;2,annual precipitation,0.0,missing,missing value entered as zero
+449,10.1890/1051-0761(2003)013[0154:Egacos]2.0.Co;2,mean annual temperature,0.0,missing,missing value entered as zero
+449,10.1890/1051-0761(2003)013[0154:Egacos]2.0.Co;2,annual precipitation,0.0,missing,missing value entered as zero
+450,10.1890/1051-0761(2003)013[0154:Egacos]2.0.Co;2,mean annual temperature,0.0,missing,missing value entered as zero
+450,10.1890/1051-0761(2003)013[0154:Egacos]2.0.Co;2,annual precipitation,0.0,missing,missing value entered as zero
+616,10.1890/03-5055,total N,79.0,missing,"incompatible with the other two of organic C, total N and C:N"
+616,10.1890/03-5055,C:N,0.2,missing,"incompatible with the other two of organic C, total N and C:N"
+853,10.1016/j.soilbio.2016.07.024,total N,135.0,missing,"incompatible with the other two of organic C, total N and C:N"
+853,10.1016/j.soilbio.2016.07.024,C:N,3.5,missing,"incompatible with the other two of organic C, total N and C:N"
+857,10.1016/j.soilbio.2016.07.024,total N,112.0,missing,"incompatible with the other two of organic C, total N and C:N"
+857,10.1016/j.soilbio.2016.07.024,C:N,3.3,missing,"incompatible with the other two of organic C, total N and C:N"
+896,10.1080/03650340.2012.730144,latitude,-51.483,51.483,"site in Germany, sign reversed"
+897,10.1080/03650340.2012.730144,latitude,-51.483,51.483,"site in Germany, sign reversed"
+898,10.1080/03650340.2012.730144,latitude,-51.483,51.483,"site in Germany, sign reversed"
+956,10.1007/s10533-006-9039-1,C:N,160.0,missing,"C:N above 150, not a mineral soil value"
+975,10.1038/ismej.2013.35,mean annual temperature,0.0,missing,missing value entered as zero
+975,10.1038/ismej.2013.35,annual precipitation,0.0,missing,missing value entered as zero
+985,10.1038/385061a0,total N,393.6,0.828,recalculated from organic C and C:N
+986,10.1038/385061a0,total N,393.6,0.828,recalculated from organic C and C:N
+987,10.1038/385061a0,total N,1698.1,6.792,recalculated from organic C and C:N
+988,10.1038/385061a0,total N,55.7,0.619,recalculated from organic C and C:N
+989,10.1038/385061a0,total N,55.7,0.619,recalculated from organic C and C:N
+990,10.1038/385061a0,total N,1340.6,5.659,recalculated from organic C and C:N
+991,10.1038/385061a0,total N,1340.6,5.659,recalculated from organic C and C:N
+992,10.1038/385061a0,total N,723.6,2.101,recalculated from organic C and C:N
+993,10.1038/385061a0,total N,260.9,2.188,recalculated from organic C and C:N
+994,10.1038/385061a0,total N,242.9,1.727,recalculated from organic C and C:N
+995,10.1038/385061a0,total N,242.9,1.727,recalculated from organic C and C:N
+996,10.1038/385061a0,total N,242.6,1.395,recalculated from organic C and C:N
+997,10.1038/385061a0,total N,242.6,1.395,recalculated from organic C and C:N
+998,10.1038/385061a0,total N,264.9,1.088,recalculated from organic C and C:N
+999,10.1038/385061a0,total N,264.9,1.088,recalculated from organic C and C:N
+1000,10.1038/385061a0,total N,147.6,0.538,recalculated from organic C and C:N
+1001,10.1038/385061a0,total N,147.6,0.538,recalculated from organic C and C:N
+1002,10.1038/385061a0,total N,436.4,1.979,recalculated from organic C and C:N
+1003,10.1038/385061a0,total N,192.3,1.122,recalculated from organic C and C:N
+1004,10.1038/385061a0,total N,192.3,1.122,recalculated from organic C and C:N
+1218,10.1007/s10021-010-9377-7,total N,0.2,1.859,recalculated from organic C and C:N
+1219,10.1007/s10021-010-9377-7,total N,0.1,1.403,recalculated from organic C and C:N
+1224,10.1016/j.soilbio.2021.108356,mean annual temperature,0.0,missing,missing value entered as zero
+1224,10.1016/j.soilbio.2021.108356,annual precipitation,0.0,missing,missing value entered as zero
+1239,10.1111/j.1365-2486.2008.01759.x,country,New Zealand,Australia,country of the study site in the original paper
+1239,10.1111/j.1365-2486.2008.01759.x,C:N,2.3,23.043,recalculated from organic C and total N
+1240,10.1111/j.1365-2486.2008.01759.x,country,New Zealand,Australia,country of the study site in the original paper
+1240,10.1111/j.1365-2486.2008.01759.x,C:N,2.3,23.043,recalculated from organic C and total N
+1241,10.1111/j.1365-2486.2008.01759.x,country,New Zealand,Australia,country of the study site in the original paper
+1241,10.1111/j.1365-2486.2008.01759.x,C:N,2.3,23.043,recalculated from organic C and total N
+1242,10.1111/j.1365-2486.2008.01759.x,country,New Zealand,Australia,country of the study site in the original paper
+1242,10.1111/j.1365-2486.2008.01759.x,C:N,2.0,19.677,recalculated from organic C and total N
+1243,10.1111/j.1365-2486.2008.01759.x,country,New Zealand,Australia,country of the study site in the original paper
+1243,10.1111/j.1365-2486.2008.01759.x,C:N,2.3,23.043,recalculated from organic C and total N
+1244,10.1111/j.1365-2486.2008.01759.x,country,New Zealand,Australia,country of the study site in the original paper
+1244,10.1111/j.1365-2486.2008.01759.x,C:N,2.0,19.677,recalculated from organic C and total N
+1245,10.1111/j.1365-2486.2008.01759.x,country,New Zealand,Australia,country of the study site in the original paper
+1245,10.1111/j.1365-2486.2008.01759.x,C:N,2.0,19.677,recalculated from organic C and total N
+1246,10.1111/j.1365-2486.2008.01759.x,country,New Zealand,Australia,country of the study site in the original paper
+1246,10.1111/j.1365-2486.2008.01759.x,C:N,3.2,31.667,recalculated from organic C and total N
+1247,10.1111/j.1365-2486.2008.01759.x,country,New Zealand,Australia,country of the study site in the original paper
+1247,10.1111/j.1365-2486.2008.01759.x,C:N,3.2,31.667,recalculated from organic C and total N
+1248,10.1111/j.1365-2486.2008.01759.x,country,New Zealand,Australia,country of the study site in the original paper
+1248,10.1111/j.1365-2486.2008.01759.x,C:N,2.0,19.677,recalculated from organic C and total N
+1249,10.1111/j.1365-2486.2008.01759.x,country,New Zealand,Australia,country of the study site in the original paper
+1249,10.1111/j.1365-2486.2008.01759.x,C:N,3.2,31.667,recalculated from organic C and total N
+1250,10.1111/j.1365-2486.2008.01759.x,country,New Zealand,Australia,country of the study site in the original paper
+1250,10.1111/j.1365-2486.2008.01759.x,C:N,3.2,31.667,recalculated from organic C and total N
+1251,10.1111/j.1365-2486.2008.01759.x,country,New Zealand,Australia,country of the study site in the original paper
+1251,10.1111/j.1365-2486.2008.01759.x,C:N,1.4,13.778,recalculated from organic C and total N
+1252,10.1111/j.1365-2486.2008.01759.x,country,New Zealand,Australia,country of the study site in the original paper
+1252,10.1111/j.1365-2486.2008.01759.x,C:N,1.4,13.778,recalculated from organic C and total N
+1253,10.1111/j.1365-2486.2008.01759.x,country,New Zealand,Australia,country of the study site in the original paper
+1253,10.1111/j.1365-2486.2008.01759.x,C:N,1.4,13.778,recalculated from organic C and total N
+1254,10.1111/j.1365-2486.2008.01759.x,country,New Zealand,Australia,country of the study site in the original paper
+1254,10.1111/j.1365-2486.2008.01759.x,C:N,1.4,13.778,recalculated from organic C and total N

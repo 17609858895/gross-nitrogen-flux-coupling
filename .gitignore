@@ -1,0 +1,10 @@
+data/
+basemap/
+results/cache/
+results/*.parquet
+figures/_preview/
+__pycache__/
+*.pyc
+catboost_info/
+results/completed_fluxes.csv
+figures/*.png
