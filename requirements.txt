@@ -10,3 +10,5 @@ joblib
 openpyxl
 pyarrow
 matplotlib
+geopandas
+pypdf

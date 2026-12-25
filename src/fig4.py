@@ -15,26 +15,21 @@ def curve(mean, info, flux, col="R2"):
 
 
 def draw_a(fig, ss):
-    g = ss.subgridspec(1, 8, wspace=0.10)
+    g = ss.subgridspec(2, 4, wspace=0.07, hspace=0.20)
     for k, f in enumerate(["mean7"] + FLUXES):
-        ax = fig.add_subplot(g[k])
+        ax = fig.add_subplot(g[k // 4, k % 4])
         for mean, info, c, lab, mk, ls in CURVES:
             q = curve(mean, info, f)
             if k == 0:
                 ax.fill_between(range(4), q.lo, q.hi, color=c, alpha=.28, lw=0)
-            ax.plot(range(4), q.R2, color=c, lw=2.4, ls=ls, marker=mk, ms=7, mec=INK, mew=.9, label=lab)
+            ax.plot(range(4), q.R2, color=c, lw=2.2, ls=ls, marker=mk, ms=7, mec=INK, mew=.9, label=lab)
         ax.axhline(0, color=MUTED, lw=1, ls="--", zorder=0)
-        ax_style(ax, None, "R² in new studies" if k == 0 else None, n=0); ax.set_xticks(range(4)); ax.set_xticklabels(M); ax.set_ylim(-0.15, 0.95); ax.set_yticks([0, .2, .4, .6, .8]); ax.set_xlim(-.35, 3.35)
-        if k:
-            ax.tick_params(labelleft=False)
-        txt(ax, .5, 1.0, "Mean of seven" if k == 0 else FLUX_TEX[f], transform=ax.transAxes, ha="center", va="bottom")
-        if k == 4:
-            ax.set_xlabel("Calibration samples of the target flux", fontsize=FS, labelpad=6, x=0.0)
+        ax_style(ax, None, "R² in new studies" if k % 4 == 0 else None, n=0); ax.set_xticks(range(4)); ax.set_xticklabels(M); ax.set_ylim(-0.15, 0.95); ax.set_yticks([0, .4, .8]); ax.set_xlim(-.35, 3.35)
+        ax.tick_params(labelleft=k % 4 == 0, labelbottom=k > 3); txt(ax, .5, 1.0, "Mean of seven" if k == 0 else FLUX_TEX[f], transform=ax.transAxes, ha="center", va="bottom")
         if k == 0:
-            hs, ls_ = ax.get_legend_handles_labels()
-    fig._leg = (hs, ls_)
-    ax0 = fig.axes[-8]
-    ax0.legend(hs, ls_, loc="lower left", bbox_to_anchor=(0.6, 1.10), ncol=4, fontsize=FS, handlelength=1.8, columnspacing=1.6, borderaxespad=0)
+            ax.legend(loc="lower left", bbox_to_anchor=(-.2, 1.16), ncol=4, fontsize=FS, handlelength=1.6, handletextpad=.4, columnspacing=1.0, borderaxespad=0)
+        if k == 5:
+            ax.set_xlabel("Calibration samples of the target flux", fontsize=FS, labelpad=4, x=1.035)
 
 
 def draw_b(fig, ss):
@@ -74,31 +69,29 @@ def draw_c(fig, ss):
     g = ss.subgridspec(1, 2, wspace=.08); cols = FLUXES + ["mean7"]
     for k, (col, ttl) in enumerate((("R2_within", "Samples of a study"), ("R2_study", "Study means"))):
         ax = fig.add_subplot(g[k]); dots(ax, cols, lambda q: q[col]); ax.axhline(.5, color=RULE, lw=1, zorder=0); ax.axvline(0, color=MUTED, lw=1, ls="--", zorder=0)
-        ax.set_xlim(-.06, 1); ax.set_ylim(-.6, 7.6); ax_style(ax, "R²", None, n=0); ax.set_xticks([0, .2, .4, .6, .8]); txt(ax, .5, 1.0, ttl, transform=ax.transAxes, ha="center", va="bottom")
+        ax.set_xlim(-.06, 1); ax.set_ylim(-.6, 7.6); ax_style(ax, "R² in new studies" if k == 0 else None, None, n=0); ax.set_xticks([0, .25, .5, .75, 1]); ax.set_xticklabels(["0", "", "0.5", "", "1"]); txt(ax, .5, 1.0, ttl, transform=ax.transAxes, ha="center", va="bottom")
         if k:
             ax.tick_params(labelleft=False)
         else:
-            hs, l = ax.get_legend_handles_labels()
+            ax.xaxis.label.set_x(1.04); hs, l = ax.get_legend_handles_labels()
     whole = fig.add_subplot(g[:]); whole.axis("off")                  # carries the legend of both halves
-    outside_legend(whole, above=True, pad_pt=26, ncol=2, handles=hs, labels=l, handletextpad=.1, columnspacing=1.0, labelspacing=.35)
+    outside_legend(whole, above=True, pad_pt=24, ncol=2, handles=hs, labels=l, handletextpad=.1, columnspacing=1.0, labelspacing=.25)
 
 
 def draw_d(fig, ss):
-    ax = fig.add_subplot(ss); y = dots(ax, FLUXES, lambda q: 10 ** q.RMSE)
-    for st, xx in zip(STATES, (7.6, 8.7, 9.8)):
-        for yy, cv in zip(y, state(st).cover90.loc[FLUXES]):
-            txt(ax, xx, yy, f"{100 * cv:.0f}", ha="center", va="center")
-        ax.scatter(xx, len(y) - .25, s=90, marker=st[5], color=st[4], edgecolors=INK, linewidths=.9, zorder=3, clip_on=False)
-    ax.set_xlim(1, 10.6); ax.set_ylim(-.6, len(y) + .25)
-    ax_style(ax, "Typical error (factor)", None, n=0); ax.set_xticks([1, 2, 3, 4, 5, 6]); trim_xaxis(ax, 6.6); ax.xaxis.label.set_x(.3)
-    txt(ax, 8.7, len(y) + .15, "90% interval,\ncoverage (%)", ha="center", va="bottom", linespacing=1.1)
+    """Typical error (left) and share of rates inside the 90% interval (right)."""
+    g = ss.subgridspec(1, 2, width_ratios=[1.45, 1], wspace=.06); ax = fig.add_subplot(g[0]); dots(ax, FLUXES, lambda q: 10 ** q.RMSE)
+    ax.set_xlim(1, 6.6); ax.set_ylim(-.5, 6.5); ax_style(ax, "Typical error (factor)", None, n=0); ax.set_xticks(range(1, 7)); h, l = ax.get_legend_handles_labels()
+    b = fig.add_subplot(g[1]); C = np.array([100 * state(st).cover90.loc[FLUXES].values for st in STATES]).T; assert C.min() > 70
+    annot_heatmap(b, C, SEQ_TEAL, 70, 100, fmt="{:.0f}", rows=[""] * 7, cols=[""] * 3); b.tick_params(length=0); b.set_xlabel("Coverage of the 90% interval (%)", fontsize=FS, labelpad=21)
+    for k, st in enumerate(STATES):
+        b.scatter(k, 6.95, s=90, marker=st[5], color=st[4], edgecolors=INK, linewidths=.9, clip_on=False, zorder=5)
+    b.set_ylim(6.5, -.5)
 
 
 if __name__ == "__main__":
-    fig = publication_figure((16.8, 11.0))
-    G = fig.add_gridspec(2, 1, height_ratios=[4.7, 5.5], left=0.045, right=0.985, bottom=0.03, top=0.985, hspace=0.12)
-    g = G[1].subgridspec(1, 3, width_ratios=[1.0, 1.6, 1.25], wspace=0.18)
-    draw_panel(fig, G[0], "a", draw_a)
-    for k, (l, d) in enumerate((("b", draw_b), ("c", draw_c), ("d", draw_d))):
-        draw_panel(fig, g[k], l, d)
-    save(fig, "Fig_04")
+    fig = publication_figure((MAIN_W, 13.7))
+    G = fig.add_gridspec(3, 1, height_ratios=[5.4, 4.3, 2.9], left=0.03, right=0.992, bottom=0.02, top=0.985, hspace=0.09)
+    g = G[1].subgridspec(1, 2, width_ratios=[1.0, 1.75], wspace=0.10)
+    draw_panel(fig, G[0], "a", draw_a); draw_panel(fig, g[0], "b", draw_b); draw_panel(fig, g[1], "c", draw_c); draw_panel(fig, G[2], "d", draw_d)
+    save(fig, "Fig_04", main=True)

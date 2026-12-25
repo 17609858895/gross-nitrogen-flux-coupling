@@ -73,6 +73,9 @@ SEQ_GOLD = LinearSegmentedColormap.from_list("pal_gold", ["#FFFFFF", PAL[6]])
 BIV = [PAL[1], PAL[0], PAL[3], PAL[6]]  # (low u, low v) blue, (high u, low v) rose, (low u, high v) teal, (high, high) gold
 FS = 13.0          # minimum and default type size (pt)
 LETTER_FS = 20.0   # panel letters
+TEXT_MM = 146.4    # width of a figure in the manuscript
+MAIN_W = 12.1      # canvas width of the main figures: 13 pt type is printed at 8 pt, 11.5 pt at 7 pt
+MAIN_LETTER = 16.25
 
 
 # ----------------------------------------------------------------------------- style
@@ -188,11 +191,11 @@ def refine_layout(fig):
     return report
 
 
-def add_panel_letters(fig, report):
+def add_panel_letters(fig, report, size=LETTER_FS):
     W, H = fig.get_size_inches() * 72
     for p in report:
         x0, y0, x1, y1 = p["outer"]
-        fig.text(x0 - 5 / W, y1 + 2 / H, p["panel"], ha="right", va="top", fontsize=LETTER_FS, fontweight="normal",
+        fig.text(x0 - 5 / W, y1 + 2 / H, p["panel"], ha="right", va="top", fontsize=size, fontweight="normal",
                  fontfamily="Arial", color=INK, clip_on=False, zorder=100)
 
 
@@ -231,15 +234,25 @@ def audit_style(fig):
                 minimum_visible_font_pt=min(fonts) if fonts else None, canvas_size_inches=fig.get_size_inches().tolist())
 
 
-def save(fig, stem, letters=True, preview=False):
+def scale_pdf(path, mm=TEXT_MM):
+    """Scale the page to its printed width, so that type sizes in the file are the printed ones."""
+    from pypdf import PdfReader, PdfWriter
+    w = PdfWriter(clone_from=path); page = w.pages[0]
+    page.scale_by(mm / 25.4 * 72 / float(page.mediabox.width)); w.write(path)
+
+
+def save(fig, stem, letters=True, preview=False, main=False):
+    """Align panels, add letters, audit colours, export PNG (600 dpi) and PDF. `main`: printed at text width with 8 pt type."""
     folder = FIGDIR
-    """Align panels, add letters, audit colours, export PNG (600 dpi) and PDF."""
     os.makedirs(folder, exist_ok=True); os.makedirs(QA, exist_ok=True)
     report = refine_layout(fig)
     if letters and len(report) > 1:
-        add_panel_letters(fig, report)
+        add_panel_letters(fig, report, MAIN_LETTER if main else LETTER_FS)
     style = audit_style(fig)
     style["alignment"] = report
+    if main:
+        b = fig.get_tightbbox(fig.canvas.get_renderer()).padded(.06); k = TEXT_MM / 25.4 / b.width
+        print(f"{stem}: printed type {FS * k:.2f} pt, height {b.height * k * 25.4:.0f} mm")
     with open(os.path.join(QA, stem + "_style.json"), "w", encoding="utf-8") as f:
         json.dump(style, f, indent=1)
     if style["unexpected_colours"]:
@@ -251,6 +264,8 @@ def save(fig, stem, letters=True, preview=False):
     fig.savefig(os.path.join(folder, stem + ".svg"), bbox_inches="tight", pad_inches=0.06, facecolor="white") if os.environ.get("FIG_SVG") else None
     fig.savefig(os.path.join(folder, stem + ".png"), dpi=600, bbox_inches="tight", pad_inches=0.06, facecolor="white")
     fig.savefig(os.path.join(folder, stem + ".pdf"), bbox_inches="tight", pad_inches=0.06, facecolor="white", metadata={"Title": stem})
+    if main:
+        scale_pdf(os.path.join(folder, stem + ".pdf"))
     fig.savefig(os.path.join(QA, stem + "_preview.png"), dpi=110, bbox_inches="tight", pad_inches=0.06, facecolor="white")
     plt.close(fig)
 
@@ -290,6 +305,14 @@ def hcolorbar(fig, cax, mappable, label, ticks=None):
     cb.ax.tick_params(labelsize=FS, length=4, width=1.0)
     cb.outline.set_linewidth(1.0); cb.outline.set_edgecolor(INK)
     return cb
+
+
+def line_colorbar(fig, ax, im, label, lo, hi, y=-.3, x=.80, w=.16, h=.06):
+    """Colour bar on one text line below an axis: label, lower limit, bar, upper limit."""
+    cax = ax.inset_axes([x, y - h / 2, w, h]); cb = fig.colorbar(im, cax=cax, orientation="horizontal"); cb.set_ticks([]); cax.tick_params(length=0)
+    cb.outline.set_linewidth(1.0); cb.outline.set_edgecolor(INK)
+    for xx, t, a in ((-.04, f"{label}   {lo}", "right"), (1.04, hi, "left")):
+        txt(cax, xx, .5, t, transform=cax.transAxes, ha=a, va="center")
 
 
 def cell_text(v, fmt="{:.2f}"):
