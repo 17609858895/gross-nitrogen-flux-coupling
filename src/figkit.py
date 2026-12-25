@@ -74,8 +74,9 @@ BIV = [PAL[1], PAL[0], PAL[3], PAL[6]]  # (low u, low v) blue, (high u, low v) r
 FS = 13.0          # minimum and default type size (pt)
 LETTER_FS = 20.0   # panel letters
 TEXT_MM = 146.4    # width of a figure in the manuscript
-MAIN_W = 12.1      # canvas width of the main figures: 13 pt type is printed at 8 pt, 11.5 pt at 7 pt
+MAIN_W = 12.1      # canvas width of all figures: 13 pt type is printed at 8 pt, 11.5 pt at 7 pt
 MAIN_LETTER = 16.25
+CELL_FS = 11.5       # dense heatmaps: 7 pt in print
 
 
 # ----------------------------------------------------------------------------- style
@@ -147,7 +148,7 @@ def refine_layout(fig):
     fig.canvas.draw()
     for t in fig.findobj(Text):
         if t.get_text():
-            t.set_fontsize(max(FS, t.get_fontsize()))
+            t.set_fontsize(CELL_FS if t.get_gid() == "dense" else max(FS, t.get_fontsize()))
             t.set_fontweight("normal")
             if t.get_color() in ("black", "k", "#000000"):
                 t.set_color(INK)
@@ -309,7 +310,7 @@ def hcolorbar(fig, cax, mappable, label, ticks=None):
 
 def line_colorbar(fig, ax, im, label, lo, hi, y=-.3, x=.80, w=.16, h=.06):
     """Colour bar on one text line below an axis: label, lower limit, bar, upper limit."""
-    cax = ax.inset_axes([x, y - h / 2, w, h]); cb = fig.colorbar(im, cax=cax, orientation="horizontal"); cb.set_ticks([]); cax.tick_params(length=0)
+    cax = ax.inset_axes([x, y - h / 2, w, h]); cb = fig.colorbar(im, cax=cax, orientation="horizontal"); cb.set_ticks([]); cb.minorticks_off(); cax.tick_params(length=0)
     cb.outline.set_linewidth(1.0); cb.outline.set_edgecolor(INK)
     for xx, t, a in ((-.04, f"{label}   {lo}", "right"), (1.04, hi, "left")):
         txt(cax, xx, .5, t, transform=cax.transAxes, ha=a, va="center")
@@ -323,21 +324,24 @@ def cell_text(v, fmt="{:.2f}"):
     return s.replace("-", "−")
 
 
-def annot_heatmap(ax, M, cmap, vmin, vmax, fmt="{:.2f}", rows=None, cols=None, na=""):
-    """Heatmap with the value written in every cell (numeric colour map)."""
+def annot_heatmap(ax, M, cmap, vmin, vmax, fmt="{:.2f}", rows=None, cols=None, na="", dense=False):
+    """Heatmap with the value written in every cell (numeric colour map). `dense`: cells and column names at 7 pt in print."""
     M = np.asarray(M, float)
     cm = cmap.copy(); cm.set_bad("white")
     im = ax.imshow(np.ma.masked_invalid(M), cmap=cm, vmin=vmin, vmax=vmax, aspect="auto", interpolation="nearest")
     im.set_gid("numeric_map")
     for i in range(M.shape[0]):
         for j in range(M.shape[1]):
-            ax.text(j, i, cell_text(M[i, j], fmt) if np.isfinite(M[i, j]) else na, ha="center", va="center", fontsize=FS, color=INK)
+            ax.text(j, i, cell_text(M[i, j], fmt) if np.isfinite(M[i, j]) else na, ha="center", va="center", fontsize=FS, color=INK, gid="dense" if dense else None)
     ax.set_xticks(range(M.shape[1])); ax.set_yticks(range(M.shape[0]))
     if cols is not None:
         ax.set_xticklabels(cols)
     if rows is not None:
         ax.set_yticklabels(rows)
     ax.tick_params(length=4, width=1.0, labelsize=FS)
+    if dense:
+        for t in ax.get_xticklabels():
+            t.set_gid("dense")
     for s in ax.spines.values():
         s.set_visible(False)
     return im
